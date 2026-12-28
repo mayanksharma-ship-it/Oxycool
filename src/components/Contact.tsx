@@ -32,6 +32,10 @@ export const Contact = () => {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (status === 'sending') return;
+    if (!supabase) {
+      setStatus('error');
+      return;
+    }
     setStatus('sending');
     const { error } = await supabase.from('enquiries').insert({
       name: form.name.trim(),
