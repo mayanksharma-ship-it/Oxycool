@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body text-slate-700 bg-white antialiased;
+}
+
+::selection {
+  background: rgba(57, 217, 232, 0.35);
+  color: #06345b;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eaf8ff;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#39d9e8, #087fc3);
+  border-radius: 8px;
+}
+
+/* Floating bubbles used in hero / section backgrounds */
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(57, 217, 232, 0.25) 55%, rgba(8, 127, 195, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bubble {
+    display: none;
+  }
+}
